@@ -34,15 +34,15 @@ All versions share:
 ## Generate a sharded dataset
 
 ```bash
-python generate_dataset.py --out /path/to/vessels -n 10000 --workers 4
+python generate_range.py --out /path/to/vessels -n 10000 --workers 4
 ```
 
-Each sample has a colored WebP image and a binary PNG mask. Files are sharded into folders of 1,000 samples. `manifest.csv` records the index, preset, seed, canvas shape, dimensions, palette, and vessel fraction. Re-running skips complete samples.
+Each sample has a colored WebP image and a binary PNG mask. Files are sharded into folders of 1,000 samples. `manifest.csv` records the index, preset, seed, canvas shape, dimensions, palette, and vessel fraction. Re-running skips complete samples. A range beginning after index zero defaults to `manifest_START_END.csv` (end exclusive). The range command validates an existing manifest and publishes new manifests atomically. The historical generator is retained for registered experiments.
 
 To generate harder examples in a fresh output directory:
 
 ```bash
-python generate_dataset.py --out /path/to/harder-vessels -n 10000 --workers 4 \
+python generate_range.py --out /path/to/harder-vessels -n 10000 --workers 4 \
   --res 2 --density 2 --bg-variation 0.15
 ```
 

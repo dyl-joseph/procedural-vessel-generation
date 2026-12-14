@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import tempfile
+from generate_range import publish_manifest
 from pathlib import Path
 
 import numpy as np
@@ -35,10 +37,15 @@ def main():
         rows.append([index, version, seed, shape, width, height,
                      (index // len(VERSIONS)) % len(g.PALETTES), round(float(mask[inside].mean()), 5)])
     output = args.out / args.name
-    with output.open("w", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    if Path(args.name).name != args.name:
+        parser.error("name must be a filename")
+    with tempfile.TemporaryDirectory(dir=args.out) as work:
+        candidate = Path(work) / "manifest.csv"
+        with candidate.open("w", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(FIELDS)
+            writer.writerows(rows)
+        publish_manifest(candidate, output)
     print("wrote", output, len(rows))
 
 
